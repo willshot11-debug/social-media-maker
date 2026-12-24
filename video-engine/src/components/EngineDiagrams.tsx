@@ -40,9 +40,11 @@ export const FourStrokeDiagram: React.FC<{ accent: string }> = ({ accent }) => {
   const intakeOpen = strokeIdx === 0 ? Math.sin(strokeLocal * Math.PI) * 28 : 0;
   const exhaustOpen = strokeIdx === 3 ? Math.sin(strokeLocal * Math.PI) * 28 : 0;
 
-  // Spark flash right around TDC of Power stroke
+  // Spark begins shortly before TDC, at the end of the compression stroke.
   const sparkIntensity =
-    strokeIdx === 2 && strokeLocal < 0.25 ? Math.sin((strokeLocal / 0.25) * Math.PI) : 0;
+    strokeIdx === 1 && strokeLocal >= 0.82
+      ? Math.sin(((strokeLocal - 0.82) / 0.18) * Math.PI)
+      : 0;
 
   // Chamber color per stroke
   let chamberFill = "rgba(56, 189, 248, 0.28)";
@@ -63,10 +65,10 @@ export const FourStrokeDiagram: React.FC<{ accent: string }> = ({ accent }) => {
   }
 
   const strokes = [
-    { key: "INTAKE", sub: "SUCK", color: "#38BDF8" },
-    { key: "COMPRESS", sub: "SQUEEZE", color: "#60A5FA" },
-    { key: "POWER", sub: "BANG", color: "#FF6B2B" },
-    { key: "EXHAUST", sub: "BLOW", color: "#94A3B8" },
+    { key: "INTAKE", sub: "AIR IN", color: "#38BDF8" },
+    { key: "COMPRESS", sub: "PRESSURE", color: "#60A5FA" },
+    { key: "POWER", sub: "COMBUST", color: "#FF6B2B" },
+    { key: "EXHAUST", sub: "GAS OUT", color: "#94A3B8" },
   ];
 
   // Animated flow particles in intake / exhaust ports
@@ -132,7 +134,7 @@ export const FourStrokeDiagram: React.FC<{ accent: string }> = ({ accent }) => {
         <path
           d={`M ${cx + 60} 148 L ${cx + 60} 82 L ${cx + 250} 82`}
           fill="none"
-          stroke={strokeIdx === 3 ? "#F59E0B" : "rgba(255,255,255,0.18)"}
+          stroke={strokeIdx === 3 ? "#94A3B8" : "rgba(255,255,255,0.18)"}
           strokeWidth={40}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -202,7 +204,7 @@ export const FourStrokeDiagram: React.FC<{ accent: string }> = ({ accent }) => {
           <rect x={cx + 56} y={88} width={8} height={60} rx={3} fill="#E2E8F0" />
           <path
             d={`M ${cx + 34} 152 L ${cx + 86} 152 L ${cx + 74} 143 L ${cx + 46} 143 Z`}
-            fill="#F59E0B"
+            fill="#94A3B8"
           />
         </g>
 
@@ -260,9 +262,9 @@ export const FourStrokeDiagram: React.FC<{ accent: string }> = ({ accent }) => {
 
         {/* Port labels */}
         <text x={cx - 210} y={48} fill="#7DD3FC" fontSize={22} fontWeight={800} letterSpacing={1.5}>
-          AIR + FUEL
+          AIR
         </text>
-        <text x={cx + 120} y={48} fill="#FCD34D" fontSize={22} fontWeight={800} letterSpacing={1.5}>
+        <text x={cx + 120} y={48} fill="#94A3B8" fontSize={22} fontWeight={800} letterSpacing={1.5}>
           EXHAUST
         </text>
       </svg>
@@ -286,8 +288,8 @@ export const FourStrokeDiagram: React.FC<{ accent: string }> = ({ accent }) => {
                 boxShadow: active ? `0 0 28px ${s.color}66` : "none",
               }}
             >
-              <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: 1 }}>{s.sub}</div>
-              <div style={{ fontSize: 15, fontWeight: 700, opacity: 0.85, marginTop: 2 }}>{s.key}</div>
+              <div style={{ fontSize: 24, fontWeight: 900, letterSpacing: 1 }}>{s.sub}</div>
+              <div style={{ fontSize: 18, fontWeight: 700, opacity: 0.85, marginTop: 2 }}>{s.key}</div>
             </div>
           );
         })}

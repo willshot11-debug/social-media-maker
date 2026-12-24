@@ -8,12 +8,20 @@ import {
 } from "remotion";
 import type { VideoBeat, VideoTheme } from "../types";
 
-export const Backdrop: React.FC<{ theme: VideoTheme }> = ({ theme }) => {
+export const Backdrop: React.FC<{ theme: VideoTheme; loop?: boolean }> = ({
+  theme,
+  loop = false,
+}) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
-  const driftX = interpolate(frame, [0, Math.max(durationInFrames, 1)], [-60, 60]);
-  const driftY = interpolate(frame, [0, Math.max(durationInFrames, 1)], [40, -50]);
-  const pulse = Math.sin(frame / 18) * 0.08 + 1;
+  const loopPhase = (frame / Math.max(durationInFrames - 1, 1)) * Math.PI * 2;
+  const driftX = loop
+    ? Math.sin(loopPhase) * 60
+    : interpolate(frame, [0, Math.max(durationInFrames, 1)], [-60, 60]);
+  const driftY = loop
+    ? Math.sin(loopPhase) * 45
+    : interpolate(frame, [0, Math.max(durationInFrames, 1)], [40, -50]);
+  const pulse = loop ? Math.cos(loopPhase) * 0.08 + 1 : Math.sin(frame / 18) * 0.08 + 1;
 
   return (
     <AbsoluteFill
@@ -162,9 +170,10 @@ export const HeaderPill: React.FC<{
 export const KineticCaptionBar: React.FC<{
   text: string;
   beatDurationFrames: number;
+  bottom?: number;
   accent: string;
   textColor: string;
-}> = ({ text, beatDurationFrames, accent, textColor }) => {
+}> = ({ text, beatDurationFrames, bottom = 300, accent, textColor }) => {
   const frame = useCurrentFrame();
   const words = text.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return null;
@@ -180,7 +189,7 @@ export const KineticCaptionBar: React.FC<{
     <div
       style={{
         position: "absolute",
-        bottom: 300,
+        bottom,
         left: 72,
         right: 72,
         display: "flex",

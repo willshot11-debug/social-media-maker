@@ -104,8 +104,10 @@ try {
       mp4Path,
       "-t",
       "4",
+      "-r",
+      "10",
       "-vf",
-      "fps=10,scale=320:-1:flags=lanczos",
+      "scale=320:-1:flags=lanczos",
       gifPath,
     ],
     { stdio: "ignore" }
