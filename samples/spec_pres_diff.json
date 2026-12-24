@@ -1,0 +1,72 @@
+{
+  "id": "spec_pres_diff_01",
+  "mode": "organic",
+  "source_ref_id": "trend_loop_4stroke_01",
+  "template": "MechanicalPresentation",
+  "diagram_type": "diff_pres",
+  "parts_chain": ["DRIVESHAFT", "CARRIER", "SPIDER GEAR", "LEFT AXLE", "RIGHT AXLE"],
+  "framework_id": "fw_hook_story_offer",
+  "niche": "how-stuff-works-engines",
+  "title": "How a Differential Saves Your Tires",
+  "target_length_sec": 28,
+  "aspect_ratio": "9:16",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "hooks": [
+    "Why your outside wheel spins faster on every single turn.",
+    "Inside an open differential: spider gears only spin when you turn.",
+    "Without this gear box, every sharp corner would scrub rubber off."
+  ],
+  "selected_hook_index": 0,
+  "theme": {
+    "primary": "#0F172A",
+    "accent": "#F59E0B",
+    "background": "#070B12",
+    "surface": "#111827",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "handle": "@howengineswork"
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_s": 0,
+      "end_s": 7,
+      "label": "STRAIGHT LINE",
+      "on_screen_text": "Both wheels match carrier RPM.",
+      "voiceover": "Driving straight, your driveshaft spins the carrier and both wheels equally. The spider gear stays locked motionless on its pin.",
+      "visual_kind": "hook_flash"
+    },
+    {
+      "id": "b2",
+      "start_s": 7,
+      "end_s": 14,
+      "label": "THE PROBLEM",
+      "on_screen_text": "Outer tire traces longer path.",
+      "voiceover": "Start turning left and your outside right tire has to cover more road than the inside left tire in equal time.",
+      "visual_kind": "stat_card"
+    },
+    {
+      "id": "b3",
+      "start_s": 14,
+      "end_s": 21,
+      "label": "SPIDER GEARS",
+      "on_screen_text": "Equal and opposite RPM split.",
+      "voiceover": "Now the spider gear wakes up and spins on its pin, slowing the left axle to forty while boosting right to sixty.",
+      "visual_kind": "stat_card"
+    },
+    {
+      "id": "b4",
+      "start_s": 21,
+      "end_s": 28,
+      "label": "RE-SYNC",
+      "on_screen_text": "Average always equals carrier.",
+      "voiceover": "Straighten the wheel and the spider gear stops spinning again. Both axles lock right back to fifty RPM without skidding.",
+      "visual_kind": "cta_card"
+    }
+  ],
+  "cta": "Follow for more part-by-part car engineering presentations.",
+  "social_caption": "How an open differential actually works: straight ahead, spider gears orbit locked motionless. In a turn, they rotate on their pin to split speed equal-and-opposite so tires never skid. #differential #howitworks #carengineering #cars #mechanics",
+  "hashtags": ["#differential", "#howitworks", "#carengineering", "#cars", "#mechanics"],
+  "compliance_notes": "Council-verified: spider gears locked straight, equal-and-opposite split (40/60 avg 50), unfolded 2D schematic.",
+  "status": "ready_to_render"
+}

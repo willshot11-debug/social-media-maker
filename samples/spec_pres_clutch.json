@@ -1,0 +1,72 @@
+{
+  "id": "spec_pres_clutch_01",
+  "mode": "organic",
+  "source_ref_id": "trend_loop_4stroke_01",
+  "template": "MechanicalPresentation",
+  "diagram_type": "clutch_pres",
+  "parts_chain": ["ENGINE", "FLYWHEEL", "PRESSURE PLATE", "CLUTCH DISC", "GEARBOX"],
+  "framework_id": "fw_hook_story_offer",
+  "niche": "how-stuff-works-engines",
+  "title": "How a Manual Clutch Handles Torque",
+  "target_length_sec": 28,
+  "aspect_ratio": "9:16",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "hooks": [
+    "Your clutch holds torque by pinching one disc between two spinning metal faces.",
+    "Why pushing one pedal disconnects the engine without shutting it off.",
+    "The real reason your car stalls when you dump the clutch pedal."
+  ],
+  "selected_hook_index": 0,
+  "theme": {
+    "primary": "#0F172A",
+    "accent": "#10B981",
+    "background": "#070B12",
+    "surface": "#101826",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "handle": "@howengineswork"
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_s": 0,
+      "end_s": 7,
+      "label": "TORQUE INPUT",
+      "on_screen_text": "Two spinning faces bolted together.",
+      "voiceover": "Your engine sends torque into the flywheel, which is bolted to the pressure plate so both spin together constantly.",
+      "visual_kind": "hook_flash"
+    },
+    {
+      "id": "b2",
+      "start_s": 7,
+      "end_s": 14,
+      "label": "THE SANDWICH",
+      "on_screen_text": "Disc pinched in the middle.",
+      "voiceover": "The splined clutch disc sits squeezed between those two spinning faces, locking engine speed straight into your gearbox shaft.",
+      "visual_kind": "stat_card"
+    },
+    {
+      "id": "b3",
+      "start_s": 14,
+      "end_s": 21,
+      "label": "DISCONNECT",
+      "on_screen_text": "Pedal opens a tiny air gap.",
+      "voiceover": "Press the pedal and the diaphragm spring pulls the pressure plate back, opening an air gap so the gearbox spins free.",
+      "visual_kind": "stat_card"
+    },
+    {
+      "id": "b4",
+      "start_s": 21,
+      "end_s": 28,
+      "label": "BITE POINT",
+      "on_screen_text": "Controlled slip prevents stalling.",
+      "voiceover": "Lift smoothly through the bite point. Brief friction slip matches both speeds cleanly, locking power back without stalling your engine.",
+      "visual_kind": "cta_card"
+    }
+  ],
+  "cta": "Follow for full part-by-part mechanical breakdowns.",
+  "social_caption": "How a manual clutch actually works part by part: flywheel + bolted pressure plate sandwich the clutch disc, diaphragm spring breaks contact, and the bite point matches speed smoothly. #manualtransmission #clutch #howitworks #engineering #cars",
+  "hashtags": ["#manualtransmission", "#clutch", "#howitworks", "#engineering", "#cars"],
+  "compliance_notes": "Council-verified: torque (not HP), flywheel + pressure plate sandwich, bite point included.",
+  "status": "ready_to_render"
+}

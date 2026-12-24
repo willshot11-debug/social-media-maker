@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "video-asset.json",
+  "title": "VideoAsset",
+  "type": "object",
+  "required": ["id", "spec_id", "mp4_path", "qa_status", "approval_status", "created_at"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^asset_[a-zA-Z0-9_-]+$" },
+    "spec_id": { "type": "string" },
+    "mp4_path": { "type": "string" },
+    "preview_gif_path": { "type": "string" },
+    "srt_path": { "type": "string" },
+    "audio_path": { "type": "string" },
+    "duration_sec": { "type": "number" },
+    "width": { "type": "integer" },
+    "height": { "type": "integer" },
+    "loudness_lufs": { "type": "number" },
+    "qa_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "qa_status": { "type": "string", "enum": ["pending", "pass", "fail"] },
+    "qa_issues": { "type": "array", "items": { "type": "string" } },
+    "render_cost_usd": { "type": "number", "minimum": 0, "default": 0 },
+    "approval_status": { "type": "string", "enum": ["pending", "approved", "rejected", "revision_requested"], "default": "pending" },
+    "notes": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

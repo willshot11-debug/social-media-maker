@@ -1,0 +1,27 @@
+{
+  "id": "local-services",
+  "display_name": "Local Services (Medspas, Dentists, Home Services)",
+  "meta_ad_keywords": ["medspa", "teeth whitening", "HVAC repair", "roof replacement", "kitchen remodel"],
+  "target_roles": ["Owner", "Practice Manager", "Marketing Director", "Founder"],
+  "audience_pain_points": [
+    "Paying for stock-photo Facebook ads that look identical to competitors",
+    "No clear local offer, before/after structure, or social proof",
+    "Landscape ads awkwardly cropped in vertical Reels placements",
+    "Slow booking CTA instead of frictionless estimate/consult offer"
+  ],
+  "tone": "clear, trustworthy, energetic, local-friendly",
+  "default_theme": {
+    "primary": "#0F172A",
+    "accent": "#10B981",
+    "background": "#07111A",
+    "surface": "#112233",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "handle": "@localgrowth.lab"
+  },
+  "organic_pillars": [
+    "Why local ads get scrolled past in 1 second",
+    "Before/after offer framing for higher booked calls",
+    "Simple 20-second video scripts owners can test fast"
+  ]
+}

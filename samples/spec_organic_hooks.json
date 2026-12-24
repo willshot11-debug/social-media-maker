@@ -1,0 +1,80 @@
+{
+  "id": "spec_organic_hooks_01",
+  "mode": "organic",
+  "source_ref_id": "trend_dtc_hook_contrast_01",
+  "template": "ViralKinetic",
+  "framework_id": "fw_pas",
+  "niche": "dtc-ecommerce",
+  "title": "Why Good Products Die in 2 Seconds",
+  "target_length_sec": 18,
+  "aspect_ratio": "9:16",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "hooks": [
+    "Stop opening ads with your logo.",
+    "Great product. Dead first two seconds.",
+    "Same offer, double the thumbstop — watch this."
+  ],
+  "selected_hook_index": 0,
+  "theme": {
+    "primary": "#111827",
+    "accent": "#FF5A36",
+    "background": "#0B0F19",
+    "surface": "#161E2E",
+    "text": "#F8FAFC",
+    "muted": "#CBD5E1",
+    "handle": "@creative.lab"
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_s": 0,
+      "end_s": 4,
+      "label": "HOOK",
+      "on_screen_text": "Stop opening ads with your logo.",
+      "subtext": "People decide to scroll before second two.",
+      "voiceover": "Stop opening your ads with your logo. People decide to scroll before second two.",
+      "visual_kind": "hook_flash",
+      "sfx": "hit"
+    },
+    {
+      "id": "b2",
+      "start_s": 4,
+      "end_s": 9,
+      "label": "THE GAP",
+      "metric": "2s",
+      "on_screen_text": "No tension means instant scroll.",
+      "subtext": "Static bottle shots blur into every other ad.",
+      "voiceover": "If there is zero tension in the first two seconds, your product blurs into the feed.",
+      "visual_kind": "stat_card",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "b3",
+      "start_s": 9,
+      "end_s": 14,
+      "label": "THE FIX",
+      "on_screen_text": "Contrast beats pretty graphics.",
+      "voiceover": "Swap the slow intro for a sharp problem hook and bold kinetic captions.",
+      "visual_kind": "split_compare",
+      "compare_before": "Logo fade + silent static image",
+      "compare_after": "Problem hook + readable 9:16 captions",
+      "sfx": "pop"
+    },
+    {
+      "id": "b4",
+      "start_s": 14,
+      "end_s": 18,
+      "label": "CTA",
+      "on_screen_text": "Test 3 hooks before spending more.",
+      "subtext": "Save this for your next creative batch.",
+      "voiceover": "Test three hooks before spending another dollar. Save this for your next creative batch.",
+      "visual_kind": "cta_card",
+      "sfx": "ding"
+    }
+  ],
+  "cta": "Save this for your next ad batch.",
+  "social_caption": "Same product. Same offer. Completely different first 2 seconds. Stop opening with your logo and test 3 sharp hooks first.",
+  "hashtags": ["#metaads", "#adcreative", "#ecommerce", "#ugc", "#marketingtips"],
+  "compliance_notes": "Original educational script; no third-party footage.",
+  "status": "ready_to_render"
+}

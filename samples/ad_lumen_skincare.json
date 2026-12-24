@@ -1,0 +1,55 @@
+{
+  "id": "ad_demo_lumen_01",
+  "brand_name": "Lumen Botanics (Sample)",
+  "website": "https://example.com",
+  "niche": "dtc-ecommerce",
+  "country": "US",
+  "ad_library_url": "",
+  "ad_format": "static_image",
+  "days_running": 46,
+  "hook_summary": "Product bottle on plain beige background with 'Shop Now' and 4-line paragraph above.",
+  "cta_text": "Shop Now",
+  "offer_summary": "Free shipping over $50",
+  "detected_issues": [
+    {
+      "code": "STATIC_ONLY",
+      "description": "Running a static image with zero motion in vertical Reels/Stories feed.",
+      "points": 20,
+      "fix": "Convert into a 20-second kinetic vertical video with fast visual beats."
+    },
+    {
+      "code": "WEAK_3S_HOOK",
+      "description": "Leads with bottle beauty shot instead of the buyer's skin frustration.",
+      "points": 20,
+      "fix": "Open with a sharp problem/outcome callout in the first 2.5 seconds."
+    },
+    {
+      "code": "BAD_ASPECT_RATIO",
+      "description": "Square layout leaves dead letterbox bars in 9:16 Reels placements.",
+      "points": 15,
+      "fix": "Rebuild natively at 1080x1920 with text inside safe zones."
+    },
+    {
+      "code": "STALE_CREATIVE",
+      "description": "Active for 46 days without a visible hook refresh.",
+      "points": 15,
+      "fix": "Test 3 distinct hook variations against the same offer."
+    },
+    {
+      "code": "WEAK_OFFER_CTA",
+      "description": "Generic 'Shop Now' CTA without urgency or risk-reversal cue.",
+      "points": 10,
+      "fix": "End on a clear benefit + guarantee reminder."
+    }
+  ],
+  "opportunity_score": 80,
+  "suggested_framework": "fw_spec_teardown",
+  "brand_colors": {
+    "primary": "#14261E",
+    "accent": "#F59E0B",
+    "background": "#0B1511",
+    "text": "#F8FAFC"
+  },
+  "status": "spec_scripted",
+  "audited_at": "2026-12-23T16:20:00Z"
+}

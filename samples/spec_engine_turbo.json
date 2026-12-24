@@ -1,0 +1,62 @@
+{
+  "id": "spec_engine_turbo_01",
+  "mode": "organic",
+  "source_ref_id": "trend_loop_4stroke_01",
+  "template": "LoopExplainer",
+  "diagram_type": "turbocharger",
+  "loop_seamless": true,
+  "framework_id": "fw_loop_micro",
+  "niche": "how-stuff-works-engines",
+  "title": "How a Turbo Makes Free Power",
+  "target_length_sec": 9,
+  "aspect_ratio": "9:16",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "hooks": [
+    "A turbo literally recycles wasted exhaust into speed.",
+    "Two spinning wheels on one shaft = boost.",
+    "More air packed in means a bigger bang."
+  ],
+  "selected_hook_index": 0,
+  "theme": {
+    "primary": "#0F172A",
+    "accent": "#38BDF8",
+    "background": "#070C14",
+    "surface": "#111A2B",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "handle": "@howengineswork"
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_s": 0,
+      "end_s": 3.0,
+      "label": "EXHAUST",
+      "on_screen_text": "Hot exhaust spins turbine.",
+      "voiceover": "Wasted hot exhaust spins this turbine wheel.",
+      "visual_kind": "hook_flash"
+    },
+    {
+      "id": "b2",
+      "start_s": 3.0,
+      "end_s": 6.0,
+      "label": "SHAFT",
+      "on_screen_text": "One shaft spins both.",
+      "voiceover": "That shaft drives the compressor to pack extra air.",
+      "visual_kind": "stat_card"
+    },
+    {
+      "id": "b3",
+      "start_s": 6.0,
+      "end_s": 9.0,
+      "label": "BOOST",
+      "on_screen_text": "More air makes more boost.",
+      "voiceover": "Denser air feeds back in, creating bigger exhaust again.",
+      "visual_kind": "cta_card"
+    }
+  ],
+  "cta": "Follow for more 9-second mechanical loops.",
+  "social_caption": "A turbocharger turns wasted exhaust into extra air pressure — which makes more power and more exhaust to keep it spinning. ↻ #turbo #howitworks #cars #engineering",
+  "hashtags": ["#turbo", "#howitworks", "#cars", "#engineering", "#boost"],
+  "status": "ready_to_render"
+}

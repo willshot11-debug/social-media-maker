@@ -1,0 +1,18 @@
+{
+  "id": "replace-with-niche-slug",
+  "display_name": "Niche Display Name",
+  "meta_ad_keywords": ["keyword 1", "keyword 2"],
+  "target_roles": ["Founder", "Head of Marketing"],
+  "audience_pain_points": ["Pain point 1", "Pain point 2"],
+  "tone": "conversational, punchy, specific",
+  "default_theme": {
+    "primary": "#111827",
+    "accent": "#38BDF8",
+    "background": "#090D16",
+    "surface": "#131B2E",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "handle": "@your.handle"
+  },
+  "organic_pillars": ["Pillar 1", "Pillar 2", "Pillar 3"]
+}

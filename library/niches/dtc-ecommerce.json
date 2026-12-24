@@ -1,0 +1,27 @@
+{
+  "id": "dtc-ecommerce",
+  "display_name": "DTC E-Commerce Brands",
+  "meta_ad_keywords": ["skincare routine", "supplements", "sleep gummies", "activewear", "kitchen gadget"],
+  "target_roles": ["Founder", "Co-Founder", "Head of Growth", "Performance Marketing Manager", "CMO"],
+  "audience_pain_points": [
+    "Rising CPMs killing static-image ROAS",
+    "Ad fatigue after running the same creative 30+ days",
+    "Low 3-second thumbstop rate on Reels/Stories",
+    "Weak unboxing/proof hooks without burned-in captions"
+  ],
+  "tone": "punchy, visual, direct, benefit-first",
+  "default_theme": {
+    "primary": "#111827",
+    "accent": "#FF5A36",
+    "background": "#0B0F19",
+    "surface": "#161E2E",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "handle": "@creative.lab"
+  },
+  "organic_pillars": [
+    "Ad hook breakdowns (why it stopped the scroll)",
+    "Static vs vertical video creative comparisons",
+    "Product page & offer tweaks that boost conversion"
+  ]
+}

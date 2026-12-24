@@ -1,0 +1,20 @@
+{
+  "id": "draft_lumen_01",
+  "teardown_id": "ad_demo_lumen_01",
+  "video_asset_id": "asset_lumen_rebuild_01",
+  "brand_name": "Lumen Botanics (Sample)",
+  "recipient_name": "Alex",
+  "recipient_role": "Head of Growth",
+  "recipient_email": "growth@example.com",
+  "email_source": "sample_fixture",
+  "verification_status": "public_page",
+  "subject": "quick spec ad idea for Lumen Botanics",
+  "body": "Hi Alex,\n\nSaw Lumen Botanics has been running the same static square ad for ~46 days. In vertical Reels placements, it loses a lot of attention in the first 2 seconds without motion or readable captions.\n\nSo I mocked up a quick 19-second vertical concept keeping your exact free-shipping offer:\n[ATTACH SPEC VIDEO LINK / PREVIEW GIF]\n\nWant me to send over the clean raw file plus 2 alternative hook openings to test?\n\nBest,\n[Your Name]\n[Business Mailing Address]\nReply \"no\" if this isn't relevant.",
+  "followup_1_subject": "re: quick spec ad idea for Lumen Botanics",
+  "followup_1_body": "Hey Alex — quick follow-up. I also drafted a second hook angle focusing specifically on why skincare buyers scroll past bottle-only shots. Happy to drop it here if useful.",
+  "followup_2_body": "Last note from me so I don't crowd your inbox — feel free to use any ideas from the concept video either way.",
+  "approval_status": "pending",
+  "send_status": "draft_only",
+  "reply_sentiment": "none",
+  "created_at": "2026-12-23T16:20:00Z"
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "video-spec.json",
+  "title": "VideoSpec",
+  "description": "Complete render-ready production specification consumed by Remotion templates and TTS scripts.",
+  "type": "object",
+  "required": [
+    "id",
+    "mode",
+    "template",
+    "framework_id",
+    "title",
+    "niche",
+    "target_length_sec",
+    "hooks",
+    "selected_hook_index",
+    "theme",
+    "beats",
+    "cta",
+    "status"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^spec_[a-zA-Z0-9_-]+$" },
+    "mode": { "type": "string", "enum": ["organic", "spec_ad"] },
+    "source_ref_id": { "type": "string", "description": "trend_* or ad_* ID" },
+    "template": { "type": "string", "enum": ["ViralKinetic", "ListicleRank", "SpecAdUpgrade", "LoopExplainer", "MechanicalPresentation"] },
+    "framework_id": { "type": "string" },
+    "niche": { "type": "string" },
+    "title": { "type": "string" },
+    "brand_name": { "type": "string" },
+    "target_length_sec": { "type": "integer", "minimum": 8, "maximum": 90 },
+    "aspect_ratio": { "type": "string", "enum": ["9:16"], "default": "9:16" },
+    "voice": { "type": "string", "default": "en-US-AndrewMultilingualNeural" },
+    "hooks": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "string" }
+    },
+    "selected_hook_index": { "type": "integer", "minimum": 0, "maximum": 2, "default": 0 },
+    "theme": {
+      "type": "object",
+      "required": ["primary", "accent", "background", "text"],
+      "properties": {
+        "primary": { "type": "string" },
+        "accent": { "type": "string" },
+        "background": { "type": "string" },
+        "surface": { "type": "string" },
+        "text": { "type": "string" },
+        "muted": { "type": "string" },
+        "handle": { "type": "string" }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "start_s", "end_s", "label", "on_screen_text", "voiceover", "visual_kind"],
+        "properties": {
+          "id": { "type": "string" },
+          "start_s": { "type": "number", "minimum": 0 },
+          "end_s": { "type": "number", "minimum": 0 },
+          "label": { "type": "string", "description": "Short badge like HOOK, MISTAKE #1, PROOF, CTA" },
+          "on_screen_text": { "type": "string", "description": "Keep <= 8 words for instant readability" },
+          "subtext": { "type": "string" },
+          "voiceover": { "type": "string" },
+          "visual_kind": { "type": "string", "enum": ["hook_flash", "stat_card", "split_compare", "bullet_card", "quote_card", "cta_card", "image_zoom"] },
+          "visual_prompt_or_asset": { "type": "string" },
+          "metric": { "type": "string" },
+          "compare_before": { "type": "string" },
+          "compare_after": { "type": "string" },
+          "sfx": { "type": "string", "enum": ["none", "whoosh", "pop", "ding", "riser", "hit"] }
+        }
+      }
+    },
+    "cta": { "type": "string" },
+    "social_caption": { "type": "string" },
+    "hashtags": { "type": "array", "items": { "type": "string" } },
+    "compliance_notes": { "type": "string" },
+    "diagram_type": { "type": "string", "enum": ["four_stroke", "turbocharger", "inline4_firing", "clutch_pres", "diff_pres", "brakes_pres"] },
+    "parts_chain": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "loop_seamless": { "type": "boolean", "default": false },
+    "status": { "type": "string", "enum": ["draft", "ready_to_render", "rendered", "approved", "archived"], "default": "draft" }
+  }
+}

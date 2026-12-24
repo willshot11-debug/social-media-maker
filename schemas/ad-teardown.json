@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ad-teardown.json",
+  "title": "AdTeardown",
+  "description": "Audit record for an active Meta ad with improvable creative gaps.",
+  "type": "object",
+  "required": [
+    "id",
+    "brand_name",
+    "niche",
+    "ad_format",
+    "detected_issues",
+    "opportunity_score",
+    "suggested_framework",
+    "status",
+    "audited_at"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ad_[a-zA-Z0-9_-]+$" },
+    "brand_name": { "type": "string" },
+    "website": { "type": "string" },
+    "niche": { "type": "string" },
+    "country": { "type": "string", "default": "US" },
+    "ad_library_url": { "type": "string" },
+    "ad_format": { "type": "string", "enum": ["static_image", "carousel", "video_landscape", "video_square", "video_vertical", "unknown"] },
+    "days_running": { "type": "integer", "minimum": 0 },
+    "hook_summary": { "type": "string" },
+    "cta_text": { "type": "string" },
+    "offer_summary": { "type": "string" },
+    "detected_issues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "description", "points", "fix"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "STATIC_ONLY",
+              "WEAK_3S_HOOK",
+              "NO_CAPTIONS",
+              "BAD_ASPECT_RATIO",
+              "WEAK_OFFER_CTA",
+              "STALE_CREATIVE",
+              "TEXT_WALL",
+              "LOW_CONTRAST",
+              "NO_SOCIAL_PROOF"
+            ]
+          },
+          "description": { "type": "string" },
+          "points": { "type": "integer", "minimum": 0, "maximum": 30 },
+          "fix": { "type": "string" }
+        }
+      }
+    },
+    "opportunity_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "suggested_framework": { "type": "string" },
+    "brand_colors": {
+      "type": "object",
+      "properties": {
+        "primary": { "type": "string" },
+        "accent": { "type": "string" },
+        "background": { "type": "string" },
+        "text": { "type": "string" }
+      }
+    },
+    "status": { "type": "string", "enum": ["new", "approved", "rejected", "spec_scripted", "spec_rendered", "drafted", "archived"], "default": "new" },
+    "audited_at": { "type": "string", "format": "date-time" }
+  }
+}

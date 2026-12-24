@@ -1,0 +1,10 @@
+node_modules/
+video-engine/public/
+video-engine/build/
+data/
+queue/queue-data.js
+queue/morning-report.md
+__pycache__/
+*.pyc
+.env
+.env.*

@@ -1,0 +1,72 @@
+{
+  "id": "spec_pres_brakes_01",
+  "mode": "organic",
+  "source_ref_id": "trend_loop_4stroke_01",
+  "template": "MechanicalPresentation",
+  "diagram_type": "brakes_pres",
+  "parts_chain": ["PEDAL", "MASTER PISTON", "FLUID", "CALIPER", "CAST-IRON ROTOR"],
+  "framework_id": "fw_hook_story_offer",
+  "niche": "how-stuff-works-engines",
+  "title": "How Disc Brakes Turn Speed Into Heat",
+  "target_length_sec": 28,
+  "aspect_ratio": "9:16",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "hooks": [
+    "How one foot press clamps a spinning cast-iron rotor.",
+    "Why hard braking heats up your brakes until they fade.",
+    "Follow the force chain from brake pedal to cast-iron rotor."
+  ],
+  "selected_hook_index": 0,
+  "theme": {
+    "primary": "#0F172A",
+    "accent": "#38BDF8",
+    "background": "#070B12",
+    "surface": "#101827",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "handle": "@howengineswork"
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_s": 0,
+      "end_s": 7,
+      "label": "FLUID PRESSURE",
+      "on_screen_text": "Small piston builds equal pressure.",
+      "voiceover": "Press the brake pedal and a small master piston pressurizes incompressible fluid, sending equal pressure straight through the brake line.",
+      "visual_kind": "hook_flash"
+    },
+    {
+      "id": "b2",
+      "start_s": 7,
+      "end_s": 14,
+      "label": "FORCE GAIN",
+      "on_screen_text": "Bigger piston multiplies force.",
+      "voiceover": "That same fluid pressure pushes a much larger caliper piston, multiplying your foot force to squeeze the brake pad firmly.",
+      "visual_kind": "stat_card"
+    },
+    {
+      "id": "b3",
+      "start_s": 14,
+      "end_s": 21,
+      "label": "HEAT OVERLAY",
+      "on_screen_text": "Cast-iron rotor absorbs stop heat.",
+      "voiceover": "Friction grabs the spinning cast-iron rotor, converting motion directly into heat. On repeated hard stops, that heat triggers brake fade.",
+      "visual_kind": "stat_card"
+    },
+    {
+      "id": "b4",
+      "start_s": 21,
+      "end_s": 28,
+      "label": "CLEAN RELEASE",
+      "on_screen_text": "Square seal pulls piston back.",
+      "voiceover": "Release the pedal and pressure drops. A tiny square-cut rubber seal relaxes, pulling the piston back so the rotor rolls freely.",
+      "visual_kind": "cta_card"
+    }
+  ],
+  "cta": "Follow for more clear mechanical breakdowns.",
+  "social_caption": "Pedal → small master piston → equal fluid pressure → larger caliper piston → cast-iron rotor friction heat → square-cut seal retraction. Notice the thermal overlay represents repeated hard stops, not casual cruising. #discbrakes #brakes #howitworks #engineering #cars",
+  "hashtags": ["#discbrakes", "#brakes", "#howitworks", "#engineering", "#cars"],
+  "compliance_notes": "Council-verified: cast-iron rotor (not steel), accurate Pascal's Law wording, thermal overlay labeled hard stop, square-cut seal retraction.",
+  "status": "ready_to_render"
+}

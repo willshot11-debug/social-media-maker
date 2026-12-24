@@ -1,0 +1,46 @@
+{
+  "hooks": [
+    {
+      "id": "hk_stop_doing",
+      "type": "pattern_interrupt",
+      "template": "Stop [common mistake] if you want [desired outcome].",
+      "visual_cue": "Bold flash label + shake/zoom + contrast red accent"
+    },
+    {
+      "id": "hk_rebuilt_ad",
+      "type": "spec_ad_curiosity",
+      "template": "I spotted [Brand]'s active ad and rebuilt it to stop the scroll.",
+      "visual_cue": "Split badge: CURRENT vs UPGRADED"
+    },
+    {
+      "id": "hk_3_reasons",
+      "type": "listicle",
+      "template": "3 reasons your [asset/ad/habit] gets ignored in the first 2 seconds.",
+      "visual_cue": "Large numeral '3' animated card"
+    },
+    {
+      "id": "hk_unpopular_opinion",
+      "type": "contrarian",
+      "template": "Unpopular opinion: [sacred cow] is killing your [metric].",
+      "visual_cue": "High-contrast quote card with highlight wipe"
+    },
+    {
+      "id": "hk_before_after",
+      "type": "visual_contrast",
+      "template": "Same offer. Two completely different first 3 seconds.",
+      "visual_cue": "Side-by-side comparison card"
+    },
+    {
+      "id": "hk_costly_gap",
+      "type": "loss_aversion",
+      "template": "You're already paying for the click — don't waste it on [weakness].",
+      "visual_cue": "Metric/alert card with sharp accent bar"
+    },
+    {
+      "id": "hk_steal_this",
+      "type": "curiosity_value",
+      "template": "Steal this [length]-second [niche] script structure before it saturates.",
+      "visual_cue": "Checklist card with step counters"
+    }
+  ]
+}

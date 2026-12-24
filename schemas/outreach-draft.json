@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "outreach-draft.json",
+  "title": "OutreachDraft",
+  "description": "Draft-only personalized cold email referencing a specific Meta ad teardown and custom spec video.",
+  "type": "object",
+  "required": [
+    "id",
+    "teardown_id",
+    "recipient_email",
+    "verification_status",
+    "subject",
+    "body",
+    "approval_status",
+    "created_at"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^draft_[a-zA-Z0-9_-]+$" },
+    "teardown_id": { "type": "string" },
+    "video_asset_id": { "type": "string" },
+    "brand_name": { "type": "string" },
+    "recipient_name": { "type": "string" },
+    "recipient_role": { "type": "string" },
+    "recipient_email": { "type": "string" },
+    "email_source": { "type": "string" },
+    "verification_status": { "type": "string", "enum": ["verified", "public_page", "unverified"] },
+    "subject": { "type": "string", "maxLength": 90 },
+    "body": { "type": "string", "maxLength": 1200 },
+    "followup_1_subject": { "type": "string" },
+    "followup_1_body": { "type": "string" },
+    "followup_2_body": { "type": "string" },
+    "approval_status": { "type": "string", "enum": ["pending", "approved", "rejected", "exported_to_gmail"], "default": "pending" },
+    "send_status": { "type": "string", "enum": ["draft_only", "sent_manually", "replied", "bounced", "unsubscribed"], "default": "draft_only" },
+    "reply_sentiment": { "type": "string", "enum": ["none", "positive", "neutral", "negative", "objection"], "default": "none" },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

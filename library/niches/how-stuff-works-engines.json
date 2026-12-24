@@ -1,0 +1,36 @@
+{
+  "id": "how-stuff-works-engines",
+  "display_name": "How Stuff Works — Car Engines & Mechanical Systems",
+  "meta_ad_keywords": ["auto performance parts", "mechanic tools", "engine oil additive", "obd2 scanner", "car detailing"],
+  "target_roles": ["Founder", "Brand Manager", "Head of Marketing", "Content Director"],
+  "audience_pain_points": [
+    "Most car/engineering explainers are too slow, too jargon-heavy, and over 45 seconds",
+    "Static textbook diagrams get scrolled past in under 1 second",
+    "Viewers crave satisfying, rhythmic motion that makes complex mechanics click instantly"
+  ],
+  "tone": "curious, crisp, rhythmic, jargon-free, ultra-concise",
+  "target_length_sec": 9,
+  "max_words_per_loop": 24,
+  "default_theme": {
+    "primary": "#0F172A",
+    "accent": "#FF6B2B",
+    "background": "#080B12",
+    "surface": "#111827",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "handle": "@howengineswork"
+  },
+  "organic_pillars": [
+    "8-10s seamless mechanical loop explainers (piston, turbo, valves, firing order, clutch, diff)",
+    "Generalized 'why it sounds/feels like that' breakdowns (turbo flutter, V8 rumble, rev limiter)",
+    "Side-by-side simple comparisons (NA vs Turbo, 2-stroke vs 4-stroke, FWD vs AWD)"
+  ],
+  "series_ideas": [
+    "4-Stroke Engine in 9 Seconds",
+    "How a Turbocharger Uses Wasted Exhaust",
+    "Why Cylinders Fire 1-3-4-2 (Never in a Row)",
+    "How a Clutch Disconnects 300 Horsepower",
+    "What a Differential Does When You Turn",
+    "How Brakes Turn Speed Into Heat"
+  ]
+}

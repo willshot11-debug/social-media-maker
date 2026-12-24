@@ -1,0 +1,22 @@
+{
+  "id": "trend_dtc_hook_contrast_01",
+  "niche": "dtc-ecommerce",
+  "platform": "instagram_reels",
+  "source_url": "",
+  "title": "Static vs Kinetic First-3-Seconds Split Contrast",
+  "hook_formula": "Stop [common ad habit] if you want [metric] — compare these two openings.",
+  "visual_format": "split-screen",
+  "pacing_cuts_per_10s": 4.0,
+  "target_length_sec": 18,
+  "caption_style": "bold_word_highlight_safe_zone",
+  "audio_energy": "punchy",
+  "why_it_works": "Instant visual contrast creates a pattern interrupt in <1.5s while teaching one concrete takeaway people save and share.",
+  "remix_angles": [
+    "Static product photo vs problem-first motion hook for skincare brands",
+    "Slow logo intro vs instant result frame for supplement ads",
+    "Generic 'Learn More' button vs risk-reversal offer card"
+  ],
+  "tags": ["hooks", "meta-ads", "contrast", "dtc"],
+  "status": "scripted",
+  "captured_at": "2026-12-23T16:20:00Z"
+}

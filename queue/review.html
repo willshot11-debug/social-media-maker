@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Maker — Review Queue</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131b2c;
+      --surface-2: #1b253b;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ff5a36;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: rgba(11, 15, 25, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+    }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+    }
+    main { max-width: 1280px; margin: 0 auto; padding: 28px 32px 64px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    .stat-num { font-size: 28px; font-weight: 800; }
+    .stat-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .b-pass, .b-approved { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .b-pending, .b-draft { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .b-fail, .b-rejected { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .b-mode { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+    video {
+      width: 100%;
+      max-height: 520px;
+      border-radius: 12px;
+      background: #000;
+    }
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      color: #e2e8f0;
+    }
+    .meta { color: var(--muted); font-size: 13px; }
+    .btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Social Media Maker — Human Review Queue</h1>
+      <div class="sub" id="generated">Loading queue-data.js...</div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="videos">Rendered Videos</button>
+      <button class="tab" data-tab="drafts">Outreach Drafts (Draft-Only)</button>
+      <button class="tab" data-tab="ads">Meta Ad Teardowns</button>
+      <button class="tab" data-tab="trends">Trend Cards</button>
+    </div>
+  </header>
+  <main>
+    <div class="stats" id="stats"></div>
+    <section id="tab-videos" class="grid"></section>
+    <section id="tab-drafts" class="grid hidden"></section>
+    <section id="tab-ads" class="grid hidden"></section>
+    <section id="tab-trends" class="grid hidden"></section>
+  </main>
+
+  <script src="./queue-data.js"></script>
+  <script>
+    const d = window.QUEUE_DATA || {
+      generated_at: "not generated yet",
+      trend_cards: [],
+      ad_teardowns: [],
+      video_specs: [],
+      video_assets: [],
+      outreach_drafts: []
+    };
+
+    const specMap = Object.fromEntries((d.video_specs || []).map(s => [s.id, s]));
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const copyCmd = (text, btn) => {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = old, 1200);
+      });
+    };
+
+    document.getElementById("generated").textContent =
+      `Snapshot: ${d.generated_at} · Refresh with: py db/state.py export-queue`;
+
+    document.getElementById("stats").innerHTML = [
+      ["Rendered Videos", d.video_assets.length],
+      ["Outreach Drafts", d.outreach_drafts.length],
+      ["Meta Ad Audits", d.ad_teardowns.length],
+      ["Trend Cards", d.trend_cards.length],
+    ].map(([label, n]) => `<div class="stat"><div class="stat-num">${n}</div><div class="stat-label">${label}</div></div>`).join("");
+
+    // Videos tab
+    document.getElementById("tab-videos").innerHTML = d.video_assets.length
+      ? d.video_assets.map(a => {
+          const spec = specMap[a.spec_id] || {};
+          const approveCmd = `py db/state.py set-status video_assets ${a.id} approval_status approved`;
+          const issues = JSON.parse(a.qa_issues_json || "[]");
+          return `
+            <div class="card">
+              <div class="row">
+                <strong>${esc(spec.title || a.spec_id)}</strong>
+                <span class="badge b-mode">${esc(spec.mode || "video")}</span>
+              </div>
+              <div class="row">
+                <span class="badge ${a.qa_status === 'pass' ? 'b-pass' : 'b-fail'}">QA: ${esc(a.qa_status)} (${a.qa_score}/100)</span>
+                <span class="badge ${a.approval_status === 'approved' ? 'b-approved' : 'b-pending'}">${esc(a.approval_status)}</span>
+              </div>
+              ${a.mp4_path_rel ? `<video controls preload="metadata" src="${esc(a.mp4_path_rel)}"></video>` : `<div class="meta">No video path</div>`}
+              <div class="meta">${a.width || "?"}x${a.height || "?"} · ${a.duration_sec || "?"}s · Template: ${esc(spec.template || "")}</div>
+              ${issues.length ? `<pre>QA Issues:\n- ${issues.map(esc).join("\n- ")}</pre>` : ""}
+              <div class="row">
+                <button class="btn" onclick='copyCmd(${JSON.stringify(approveCmd)}, this)'>Copy Approve CLI</button>
+                ${a.preview_gif_path_rel ? `<a class="btn" href="${esc(a.preview_gif_path_rel)}" target="_blank">Open Preview GIF</a>` : ""}
+              </div>
+            </div>`;
+        }).join("")
+      : `<div class="meta">No rendered videos yet. Run: node video-engine/scripts/render.mjs samples/spec_organic_hooks.json</div>`;
+
+    // Drafts tab
+    document.getElementById("tab-drafts").innerHTML = d.outreach_drafts.length
+      ? d.outreach_drafts.map(dr => {
+          const approveCmd = `py db/state.py set-status outreach_drafts ${dr.id} approval_status approved`;
+          return `
+            <div class="card">
+              <div class="row">
+                <strong>${esc(dr.brand_name || dr.teardown_id)}</strong>
+                <span class="badge b-pending">${esc(dr.verification_status)}</span>
+              </div>
+              <div class="meta">To: ${esc(dr.recipient_name)} (${esc(dr.recipient_role)}) &lt;${esc(dr.recipient_email)}&gt;</div>
+              <div><strong>Subject:</strong> ${esc(dr.subject)}</div>
+              <pre>${esc(dr.body)}</pre>
+              <div class="row">
+                <span class="badge b-draft">send_status: ${esc(dr.send_status)}</span>
+                <button class="btn" onclick='copyCmd(${JSON.stringify(dr.body)}, this)'>Copy Email Body</button>
+                <button class="btn" onclick='copyCmd(${JSON.stringify(approveCmd)}, this)'>Copy Approve CLI</button>
+              </div>
+            </div>`;
+        }).join("")
+      : `<div class="meta">No outreach drafts yet.</div>`;
+
+    // Ads tab
+    document.getElementById("tab-ads").innerHTML = d.ad_teardowns.length
+      ? d.ad_teardowns.map(ad => {
+          const issues = JSON.parse(ad.detected_issues_json || "[]");
+          return `
+            <div class="card">
+              <div class="row">
+                <strong>${esc(ad.brand_name)}</strong>
+                <span class="badge b-pass">Score ${ad.opportunity_score}/100</span>
+              </div>
+              <div class="meta">${esc(ad.niche)} · ${esc(ad.ad_format)} · Running ${ad.days_running} days</div>
+              <div class="meta"><strong>Offer:</strong> ${esc(ad.offer_summary)}</div>
+              <pre>${issues.map(i => `[${i.code} +${i.points}] ${i.description}\n  Fix: ${i.fix}`).join("\n\n")}</pre>
+            </div>`;
+        }).join("")
+      : `<div class="meta">No Meta ad teardowns yet.</div>`;
+
+    // Trends tab
+    document.getElementById("tab-trends").innerHTML = d.trend_cards.length
+      ? d.trend_cards.map(t => {
+          const angles = JSON.parse(t.remix_angles_json || "[]");
+          return `
+            <div class="card">
+              <div class="row">
+                <strong>${esc(t.title)}</strong>
+                <span class="badge b-mode">${esc(t.platform)}</span>
+              </div>
+              <div class="meta">${esc(t.niche)} · ${esc(t.visual_format)} · ${t.pacing_cuts_per_10s} cuts/10s</div>
+              <pre>Hook: ${esc(t.hook_formula)}\n\nWhy it works: ${esc(t.why_it_works)}\n\nRemix angles:\n- ${angles.map(esc).join("\n- ")}</pre>
+            </div>`;
+        }).join("")
+      : `<div class="meta">No trend cards yet.</div>`;
+
+    // Tab switching
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["videos", "drafts", "ads", "trends"].forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

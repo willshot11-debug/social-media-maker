@@ -1,0 +1,93 @@
+{
+  "frameworks": [
+    {
+      "id": "fw_pas",
+      "name": "Problem – Agitate – Solution",
+      "best_for": ["organic", "spec_ad"],
+      "ideal_length_sec": 22,
+      "beats": [
+        "HOOK: Call out the exact costly mistake or frustration",
+        "AGITATE: Show what quietly happens if they ignore it",
+        "SOLVE: Reveal the cleaner, faster alternative",
+        "PROOF/EXAMPLE: Concrete visual contrast or micro-demo",
+        "CTA: One simple next step"
+      ]
+    },
+    {
+      "id": "fw_bab",
+      "name": "Before – After – Bridge",
+      "best_for": ["organic", "spec_ad"],
+      "ideal_length_sec": 24,
+      "beats": [
+        "HOOK: Show the painful 'before' reality",
+        "AFTER: Paint the specific desired 'after' outcome",
+        "BRIDGE: Explain the 1–3 steps/product feature connecting them",
+        "CTA: Clear invitation to try or comment"
+      ]
+    },
+    {
+      "id": "fw_spec_teardown",
+      "name": "Ad Teardown -> Upgraded Spec",
+      "best_for": ["spec_ad"],
+      "ideal_length_sec": 24,
+      "beats": [
+        "HOOK: 'I rebuilt [Brand]'s active Meta ad in 20 seconds'",
+        "CURRENT_GAP: Highlight 2 concrete issues in the current ad",
+        "UPGRADE_1: Fast visual hook + readable vertical captions",
+        "UPGRADE_2: Clear benefit contrast + risk-reversal offer",
+        "CTA: Soft pitch to send raw files + extra hooks"
+      ]
+    },
+    {
+      "id": "fw_myth_buster",
+      "name": "Myth Buster / Stop Doing This",
+      "best_for": ["organic"],
+      "ideal_length_sec": 26,
+      "beats": [
+        "HOOK: Challenge a popular belief directly",
+        "MYTH: Name what everyone gets wrong",
+        "TRUTH_1: First correction with visual contrast",
+        "TRUTH_2: Second correction / quick proof",
+        "CTA: Save or follow for more breakdowns"
+      ]
+    },
+    {
+      "id": "fw_us_vs_them",
+      "name": "Us vs. Them Split Contrast",
+      "best_for": ["spec_ad", "organic"],
+      "ideal_length_sec": 20,
+      "beats": [
+        "HOOK: 'Why smart [audience] switched from X to Y'",
+        "COMPARE_1: Side-by-side pain vs ease",
+        "COMPARE_2: Side-by-side slow/expensive vs fast/simple",
+        "COMPARE_3: Side-by-side outcome",
+        "CTA: Direct offer or comment trigger"
+      ]
+    },
+    {
+      "id": "fw_hook_story_offer",
+      "name": "Hook – Story – Offer",
+      "best_for": ["organic", "spec_ad"],
+      "ideal_length_sec": 30,
+      "beats": [
+        "HOOK: Bold result or unexpected moment",
+        "TENSION: Quick relatable struggle",
+        "PIVOT: What changed everything",
+        "PAYOFF: Concrete takeaway",
+        "OFFER/CTA: Clear next action"
+      ]
+    },
+    {
+      "id": "fw_loop_micro",
+      "name": "8–10s Seamless Mechanical Loop",
+      "best_for": ["organic"],
+      "ideal_length_sec": 9,
+      "beats": [
+        "LOOP_OPEN: Start mid-action with one sharp label (0–2s)",
+        "PHASE_1: Air/input step, animated visibly (2–4s)",
+        "PHASE_2: Energy/transformation step (4–6.5s)",
+        "PHASE_3_LOOP: Output feeds straight back into frame 0 (6.5–9s)"
+      ]
+    }
+  ]
+}

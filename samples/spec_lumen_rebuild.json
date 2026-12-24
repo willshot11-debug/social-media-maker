@@ -1,0 +1,81 @@
+{
+  "id": "spec_lumen_rebuild_01",
+  "mode": "spec_ad",
+  "source_ref_id": "ad_demo_lumen_01",
+  "template": "SpecAdUpgrade",
+  "framework_id": "fw_spec_teardown",
+  "niche": "dtc-ecommerce",
+  "title": "Meta Ad Rebuild Concept",
+  "brand_name": "Lumen Botanics",
+  "target_length_sec": 19,
+  "aspect_ratio": "9:16",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "hooks": [
+    "We rebuilt Lumen Botanics' active Meta ad in 19 seconds.",
+    "Why this skincare ad loses clicks in Reels.",
+    "Same skincare offer, built natively for vertical feeds."
+  ],
+  "selected_hook_index": 0,
+  "theme": {
+    "primary": "#14261E",
+    "accent": "#F59E0B",
+    "background": "#0B1511",
+    "surface": "#13241D",
+    "text": "#F8FAFC",
+    "muted": "#CBD5E1",
+    "handle": "@creative.lab"
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_s": 0,
+      "end_s": 4,
+      "label": "AD AUDIT",
+      "on_screen_text": "We rebuilt Lumen Botanics' Meta ad.",
+      "subtext": "Opportunity score: 80/100 · Sample teardown",
+      "voiceover": "We spotted an active static ad for Lumen Botanics and rebuilt it for vertical feeds.",
+      "visual_kind": "hook_flash",
+      "sfx": "hit"
+    },
+    {
+      "id": "b2",
+      "start_s": 4,
+      "end_s": 9,
+      "label": "GAPS FOUND",
+      "metric": "46d",
+      "on_screen_text": "Static square ad running 46 days.",
+      "subtext": "No motion, no problem hook, small text in Reels.",
+      "voiceover": "Running a static square image for forty six days leaves easy attention on the table.",
+      "visual_kind": "stat_card",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "b3",
+      "start_s": 9,
+      "end_s": 15,
+      "label": "UPGRADE",
+      "on_screen_text": "Same offer. Built for thumbs.",
+      "voiceover": "This upgraded version opens with tension, readable captions, and native nine by sixteen pacing.",
+      "visual_kind": "split_compare",
+      "compare_before": "Static bottle + paragraph copy",
+      "compare_after": "Hook-first beats + bold captions",
+      "sfx": "pop"
+    },
+    {
+      "id": "b4",
+      "start_s": 15,
+      "end_s": 19,
+      "label": "NEXT STEP",
+      "on_screen_text": "Want the raw file + 2 extra hooks?",
+      "subtext": "Zero obligation — reply if you want to test it.",
+      "voiceover": "Reply if you want the raw file plus two extra hook variations to test.",
+      "visual_kind": "cta_card",
+      "sfx": "ding"
+    }
+  ],
+  "cta": "Reply if you want the raw file and 2 extra hooks.",
+  "social_caption": "Sample spec ad teardown for a fictional skincare brand.",
+  "hashtags": ["#specad", "#metaads"],
+  "compliance_notes": "SAMPLE DEMO ONLY — fictional brand for local dry-run testing.",
+  "status": "ready_to_render"
+}
