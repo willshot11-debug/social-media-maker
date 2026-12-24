@@ -1,5 +1,12 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Audio,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import {
   FourStrokeDiagram,
   Inline4FiringDiagram,
@@ -7,16 +14,24 @@ import {
 } from "../components/EngineDiagrams";
 import {
   Backdrop,
-  FooterHandle,
   HeaderPill,
   KineticCaptionBar,
-  TopProgressBar,
 } from "../components/MotionPrimitives";
 import type { TemplateProps } from "../types";
 
 export const LoopExplainer: React.FC<TemplateProps> = ({ spec }) => {
-  const { fps } = useVideoConfig();
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
   const diagramType = spec.diagram_type ?? "four_stroke";
+  const selectedHook = spec.hooks[spec.selected_hook_index] ?? spec.title;
+  const loopProgress = frame / Math.max(durationInFrames - 1, 1);
+  const diagramZoom = 1 + (1 - Math.cos(loopProgress * Math.PI * 2)) * 0.11;
+  const phaseAccents: Record<string, string> = {
+    INTAKE: "#38BDF8",
+    COMPRESS: "#60A5FA",
+    POWER: "#FF6B2B",
+    EXHAUST: "#94A3B8",
+  };
 
   return (
     <AbsoluteFill
@@ -25,16 +40,14 @@ export const LoopExplainer: React.FC<TemplateProps> = ({ spec }) => {
           '"Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif',
       }}
     >
-      <Backdrop theme={spec.theme} />
+      <Backdrop theme={spec.theme} loop={spec.loop_seamless} />
       {spec.audio_file ? <Audio src={staticFile(spec.audio_file)} /> : null}
-      <TopProgressBar accent={spec.theme.accent} />
       <HeaderPill
-        label="HOW IT WORKS"
+        label="FOUR-STROKE CYCLE"
         accent={spec.theme.accent}
-        brand={`${spec.target_length_sec}s LOOP`}
+        brand={spec.theme.handle ?? `${spec.target_length_sec}s LOOP`}
       />
 
-      {/* Crisp top title synchronized across the entire seamless loop */}
       <div
         style={{
           position: "absolute",
@@ -54,7 +67,7 @@ export const LoopExplainer: React.FC<TemplateProps> = ({ spec }) => {
             textShadow: "0 10px 30px rgba(0,0,0,0.45)",
           }}
         >
-          {spec.title}
+          {selectedHook}
         </div>
       </div>
 
@@ -65,6 +78,8 @@ export const LoopExplainer: React.FC<TemplateProps> = ({ spec }) => {
           alignItems: "center",
           paddingTop: 150,
           paddingBottom: 290,
+          transform: `translateY(-70px) scale(${diagramZoom})`,
+          transformOrigin: "50% 50%",
         }}
       >
         {diagramType === "turbocharger" ? (
@@ -80,23 +95,24 @@ export const LoopExplainer: React.FC<TemplateProps> = ({ spec }) => {
       {spec.beats.map((beat) => {
         const from = Math.round(beat.start_s * fps);
         const durationInFrames = Math.max(12, Math.round((beat.end_s - beat.start_s) * fps));
+        const beatAccent = phaseAccents[beat.label] ?? spec.theme.accent;
         return (
           <Sequence key={beat.id} from={from} durationInFrames={durationInFrames}>
             <KineticCaptionBar
-              text={beat.voiceover}
+              text={`${beat.label}: ${beat.on_screen_text}`}
               beatDurationFrames={durationInFrames}
-              accent={spec.theme.accent}
+              bottom={430}
+              accent={beatAccent}
               textColor={spec.theme.text}
             />
           </Sequence>
         );
       })}
 
-      {/* Subtle loop badge */}
       <div
         style={{
           position: "absolute",
-          bottom: 225,
+          bottom: 325,
           left: 72,
           right: 72,
           textAlign: "center",
@@ -107,10 +123,9 @@ export const LoopExplainer: React.FC<TemplateProps> = ({ spec }) => {
           textTransform: "uppercase",
         }}
       >
-        ↻ SEAMLESS LOOP
+        {spec.cta}
       </div>
 
-      <FooterHandle handle={spec.theme.handle} />
     </AbsoluteFill>
   );
 };

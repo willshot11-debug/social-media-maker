@@ -1,0 +1,17 @@
+{
+  "id": "asset_engine_4stroke_01",
+  "spec_id": "spec_engine_4stroke_01",
+  "mp4_path": "data/renders/spec_engine_4stroke_01.mp4",
+  "preview_gif_path": "data/renders/spec_engine_4stroke_01-preview.gif",
+  "srt_path": "data/audio/spec_engine_4stroke_01.srt",
+  "audio_path": "data/audio/spec_engine_4stroke_01.wav",
+  "duration_sec": 9.05,
+  "width": 1080,
+  "height": 1920,
+  "qa_score": 100,
+  "qa_status": "pass",
+  "qa_issues": [],
+  "render_cost_usd": 0.0,
+  "approval_status": "pending",
+  "created_at": "2026-12-24T01:52:25+00:00"
+}

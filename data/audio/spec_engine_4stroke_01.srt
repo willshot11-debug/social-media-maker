@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,250
+Intake draws air; fuel may enter later.
+
+2
+00:00:02,250 --> 00:00:04,500
+Compression raises the mixture's pressure.
+
+3
+00:00:04,500 --> 00:00:06,750
+Combustion expands, driving the piston down.
+
+4
+00:00:06,750 --> 00:00:09,000
+Exhaust valves release combustion products.

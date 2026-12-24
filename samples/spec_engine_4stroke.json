@@ -12,9 +12,9 @@
   "aspect_ratio": "9:16",
   "voice": "en-US-AndrewMultilingualNeural",
   "hooks": [
-    "Suck, squeeze, bang, blow — watch one cylinder run.",
-    "Every gas car repeats these four exact moves.",
-    "This tiny explosion pushes your wheels forward."
+    "One spark starts a four-stroke chain reaction.",
+    "Most gasoline engines repeat these four strokes.",
+    "Watch combustion push the piston through the cycle."
   ],
   "selected_hook_index": 0,
   "theme": {
@@ -32,8 +32,8 @@
       "start_s": 0,
       "end_s": 2.25,
       "label": "INTAKE",
-      "on_screen_text": "1. Pulls air in.",
-      "voiceover": "Intake pulls air and fuel inside.",
+      "on_screen_text": "1. Air enters.",
+      "voiceover": "Intake draws air; fuel may enter later.",
       "visual_kind": "hook_flash"
     },
     {
@@ -41,8 +41,8 @@
       "start_s": 2.25,
       "end_s": 4.5,
       "label": "COMPRESS",
-      "on_screen_text": "2. Squeezes it tight.",
-      "voiceover": "Compression squeezes that mix super tight.",
+      "on_screen_text": "2. Pressure rises.",
+      "voiceover": "Compression raises the mixture's pressure.",
       "visual_kind": "stat_card"
     },
     {
@@ -50,8 +50,8 @@
       "start_s": 4.5,
       "end_s": 6.75,
       "label": "POWER",
-      "on_screen_text": "3. Spark blasts down.",
-      "voiceover": "Spark ignites it, blasting the piston down.",
+      "on_screen_text": "3. Gas expansion drives piston.",
+      "voiceover": "Combustion expands, driving the piston down.",
       "visual_kind": "stat_card"
     },
     {
@@ -59,13 +59,13 @@
       "start_s": 6.75,
       "end_s": 9.0,
       "label": "EXHAUST",
-      "on_screen_text": "4. Pushes smoke out.",
-      "voiceover": "Exhaust clears out, then it repeats forever.",
+      "on_screen_text": "4. Combustion products exit.",
+      "voiceover": "Exhaust valves release combustion products.",
       "visual_kind": "cta_card"
     }
   ],
   "cta": "Follow for more 9-second engine breakdowns.",
-  "social_caption": "Suck. Squeeze. Bang. Blow. Every 4-stroke car engine runs this exact loop thousands of times per minute. ↻ #howitworks #carengine #engineering #cars #mechanical",
+  "social_caption": "One cylinder completes a four-stroke cycle every two crankshaft turns. At 3,000 RPM, that's about 1,500 cycles per minute. #howitworks #carengine #engineering #cars #mechanical",
   "hashtags": ["#howitworks", "#carengine", "#engineering", "#cars", "#mechanical"],
   "status": "ready_to_render"
 }
